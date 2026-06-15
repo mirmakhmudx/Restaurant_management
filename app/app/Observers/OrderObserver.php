@@ -6,15 +6,13 @@ use App\Events\OrderStatusChanged;
 use App\Models\Order;
 use App\Services\OrderHistoryService;
 
-/**
- * Observer Pattern — Order model eventlarini kuzatadi.
- * Har qanday status o'zgarishida avtomatik ishga tushadi.
- */
+
 class OrderObserver
 {
     public function __construct(
         private readonly OrderHistoryService $history
-    ) {}
+    )
+    {}
 
     public function created(Order $order): void
     {
@@ -28,7 +26,6 @@ class OrderObserver
     public function updated(Order $order): void
     {
         if ($order->wasChanged('status')) {
-            // getRawOriginal() — enum cast qo'llamaydi, har doim string qaytaradi
             $from = $order->getRawOriginal('status');
             $to   = $order->status->value;
 
@@ -40,7 +37,7 @@ class OrderObserver
 
             OrderStatusChanged::dispatch($order, $from, $to);
 
-            // Vaqt belgilash
+
             if ($to === 'confirmed') {
                 $order->updateQuietly(['confirmed_at' => now()]);
             }

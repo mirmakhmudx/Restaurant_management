@@ -1,4 +1,3 @@
-
 # BitePlate — Smart Restaurant Management System (SRMS)
 
 **BTEC Level 5 HND Computing — Unit 27: Advanced Programming**
@@ -40,8 +39,8 @@ BitePlate SRMS is a full-stack restaurant management platform built with PHP 8.3
 
 ```bash
 # 1. Clone the repository
-git clone <repository-url>
-cd biteplate
+git clone https://github.com/mirmakhmudx/Restaurant_management.git
+cd Restaurant_management
 
 # 2. Copy environment file
 cp app/.env.example app/.env
@@ -127,5 +126,3 @@ docker compose exec app php artisan reverb:start --host=0.0.0.0 --port=8080
 # Run queue worker
 docker compose exec app php artisan queue:work
 ```
-
-## Project Structure

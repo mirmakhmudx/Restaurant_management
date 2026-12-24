@@ -1,6 +1,12 @@
 # BitePlate — Smart Restaurant Management System (SRMS)
 
-**BTEC Level 5 HND Computing — Unit 27: Advanced Programming**
+Restaurant management system: orders, kitchen queue, tables, billing and reports, with a separate view for each of four staff roles.
+
+![Dashboard](docs/screenshots/biteplate-dashboard.jpg)
+
+![Menu](docs/screenshots/biteplate-menu.jpg)
+
+*Demo data. Coursework for BTEC Level 5 HND Computing, Unit 27: Advanced Programming.*
 
 ## Project Overview
 
@@ -58,7 +64,9 @@ docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate
 
 # 7. Seed demo data
-docker compose exec app php artisan db:seed
+docker compose exec app php artisan db:seed --class=MenuCategorySeeder
+docker compose exec app php artisan db:seed --class=MenuItemSeeder
+docker compose exec app php artisan db:seed --class=TableSeeder
 
 # 8. Build frontend assets
 docker compose exec app npm install
@@ -81,14 +89,13 @@ open http://localhost:8000
 open http://localhost:5050
 ```
 
-## Demo Accounts
+## Create a user
 
-| Role | Email | Password |
-|------|-------|----------|
-| Manager | manager@biteplate.com | password |
-| Waiter | waiter@biteplate.com | password |
-| Chef | chef@biteplate.com | password |
-| Cashier | cashier@biteplate.com | password |
+There are no preset accounts. Create one for each role you want to try (`manager`, `waiter`, `chef`, `cashier`):
+
+```bash
+docker compose exec app php artisan tinker --execute="App\Models\User::create(['name' => 'Manager', 'email' => 'manager@example.com', 'password' => bcrypt('choose-a-password'), 'role' => 'manager', 'is_active' => true]);"
+```
 
 ## Key Features
 
@@ -126,3 +133,7 @@ docker compose exec app php artisan reverb:start --host=0.0.0.0 --port=8080
 # Run queue worker
 docker compose exec app php artisan queue:work
 ```
+
+## Author
+
+Mirmakhmud Kamilov · [GitHub](https://github.com/mirmakhmudx) · [LinkedIn](https://www.linkedin.com/in/mirmakhmud-kamilov-a2bb53335)
